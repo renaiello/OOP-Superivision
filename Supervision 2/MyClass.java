@@ -14,6 +14,7 @@ public class MyClass implements Cloneable{
         this.mData = Arrays.copyOf(toCopy.mData,toCopy.mData.length);
     }
 
+    // James: This has to be clone()!
     public MyClass copy(){
         MyClass Copy = new MyClass(mName,Arrays.copyOf(mData,mData.length));
         return Copy;
