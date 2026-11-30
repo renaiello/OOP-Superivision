@@ -1,0 +1,204 @@
+5.1 
+
+In a class, the methods have code within them and a subclass can only inherit from one class. In an abstract class, methods may not contain any code and a subclass can only inherit from one abstract class. In an interface, methods do not contain any code and a subclass may inherit from one class or abstract class and any number of interfaces.
+-----------------------
+5.2
+
+Dynamic polymorphism means that the method that is run is decided while the code is running and not at compile time. For example, if you have two classes (eg. Bird and Parrot) where one inherits from the other one and both have a method (eg. sound()) then even if you write "Bird b = new Parrot", when you call the sound method it will use the method within Parrot. This is useful if you want to have a list of objects that are all different classes but all inherit from a super class as they will still run their own methods.
+-----------------------
+5.3
+
+One of the main issues caused by this is that any subclass should pass the tests of the superclass. If you do not inherit some methods from the superclass, then when writing code, you have to be careful that you don't have the subclass where you are expecting the superclass or else it may cause crashes. This adds lots of special case checks to the code which could be avoided. Futhermore, while this could in theory solve the issue of conflicting methods being inherited, there is no guarentee that the programmer won't inherit a method with the same name from both methods by accident.
+-----------------------
+5.4
+
+a) The diamond problem is when two classes inherit from the same class and so both have the same method. These methods may then be overridden by the classes. If a new class now inherits from the two subclasses, it should also inherit this method but since the method is in different in each class there is now an issue of which it should inherit. Since interfaces shouldn't have any code within the methods, inheriting from multiple interfaces does not cause issues while inheriting from multiple classes would.
+b) This does not compile as there are two conflicting move() methods. To fix this, you would need to override the method. To get "swim and walk" you could add the following code to the duck class: 
+pulic String move() {return (Swimmer.super.move() + " and " + Walker.super.move())}
+c) It will return "run" as in Java classes always win over interfaces.
+d) Python uses the method of the first class that is defined in the code. Therefore, in this case, Duck().move() will return "swim"
+-----------------------
+5.5
+
+You could change the Student class into an abstract class and have two new classes (CS and NS) which inherit from the class and have their own distinct pass() methods. Since both CS and NS are part of the Student class by inheritance they can be stored in the same list wihtout any issues and will still use their respetive pass() methods when called.
+-----------------------
+5.6
+
+Coupling is how far a change in one class spreads to others. High coupling makes code harder to change as if you change one class then another class may stop working or work incorrectly and so to make a change you have to change both the class you are changing and also all the classes affected by the change you are making. If you use dependecy injection then you can rely on the interfacce which promises certain behaaviour or methods and then if another class that you are passing in is changed then this doesn't affect the functionality as long as it has the correct behaviours.
+-----------------------
+5.7
+
+a) The List interface had mutating opeations as optional and so they areallowed to return an error. Therefore, this does not violate the principle
+b) You could just enter subclass objects into the tests for the superclass and see if there are any unexpected errors.
+-----------------------
+5.8
+
+To determine the true type without using instanceOf, we could create a new method within the Shapes class which is then overridden by each individual class and this returns the name of the class. However, this is not as good as using polymorphism as it will still require you to write out if else statements for every single shape and so adding a new shape takes more work than it would if you used polymorphism.
+-----------------------
+5.9
+
+a) getNth -> O(1)
+length -> O(1)
+add -> O(n)
+remove -> O(n)
+b) * See OOPList.java
+c) Not sure how to store the items for this without using an array or how to do O(1) lookup ???
+d) O(n^2) (shifting values + copy over to new list for size increases???)
+-----------------------
+5.11
+
+You could create a Ninja inteface and have NinjaEmployee inherit from Employee and implememnt Ninja so that it will have both all the methods of a employee and also all the methods needed for a ninja.
+-----------------------
+5.13
+
+a) Unless you physically type in your email and then manually check if you did or didn't recive an email with the correct contents, you check if it sent an email for a test.
+b) Change to the following:
+public void check(Loan loan, LocalDate today) {
+    if (today.isAfter(loan.due())) {
+        EmailSender mailer = new EmailSender("smtp.example.ac.uk");
+        mailer.send(loan.borrower(), "Overdue: " + loan.title());
+    }
+}
+and create an interface called EmailSender that has a send() method. You can then create a class that implements the interface using the SmtpMailer and use a fake version to test
+-----------------------
+6.1
+
+4 //First time class is constructed so static block runs
+1 //The super class is constructed and it is the first time it is made so static block runs
+2 //Fields of the super class are initialised
+3 //Super class constructor body runs
+5 //Fields of Child class are initialised
+6 //Child class constructor body runs
+// End of first created child
+// Skips 4 and 1 as they were static blocks and so only run once per class
+2 //Same reasons as before
+3
+5
+6
+-----------------------
+6.2
+
+Both A and B have to delete all of the unmarked objects which will take some amount of time in which the program cannot run and so this will have a large impact on performance. Furthermore, B also decides to move objects to reduce fragmentation which will take up more time per cycle and may not be needed. However, if deframentation is eventually needed in A, this will mean that a lot of time will need to be spent on it when it is eventually needed. In C, there are two regions. Since younger objects are more likely to be temporary and so deleted shortly after while older objects are more likely to stay long term, you can check the surviving region less often than the new object region which saves time on marking and since the surviving objects move, this leaves a whole region of free space for new objects and so defragmentation is needed less.
+-----------------------
+6.3
+
+Since operations on immutable objects will create a new object instead of changing the old one, this will lead to a lot more objects which are only used for a short time and so grabage collection will be more important and take longer as it will take time to delete all of these temporary objects.
+-----------------------
+6.4
+
+a) Reference counting alone would not delete these nodes as the count value on each of them would be 2 as the next value and the previous value will both point at a node. Therefore, they will seem as though they are still being used even though they are not.
+b) Since there is no path from a reference to these objects, the JVM will identify that these objects are no longer being used and will delete them.
+c) An advantage of reference counting is that it is more efficient so the program doesn't have to stop for as long as it would if tracing collection were used.
+-----------------------
+6.5
+
+a) Unlike in C++, the finalize() method could run at any time as the programer did not manually free up the memeory and it may even never run at all. It also slowed down the collector as deleting the objects now took longer.
+b)
+-----------------------
+6.6
+
+Since seen is static, whichever test is run second will fail as seen is created once the first time the class is constructed and not again so when the second method is run, seen remains the old seen and so will have a length of 2.
+-----------------------
+6.7
+
+* See the OOPLinkedList.java in this folder
+I slightly prefered coding the copy constructor.
+-----------------------
+6.8
+
+Marker interfaces allow you to add a label to classes which lets the compiler know that the class should be able to do a specific thing.
+-----------------------
+6.9
+
+In this example, if the superclass had other variables then there would be an issue of not all of the fields being copied over to the new copy object and so the clone will have incorrect data. For example, if you have a super class Person and subclass Student then the Person class may contain fields such as name and age which would not be in the copy if super.clone() is not called.
+-----------------------
+6.10
+
+a) * See MyClass.java
+b) * See MyClass.java
+c) Not inherited by subclasses??
+d) When copying is obvious (eg. a Class like Person where you store name, age ext)
+-----------------------
+6.11
+
+Since mData has the final keyword, you can't do this.mData = ... as is is assigned only once.
+-----------------------
+7.1
+
+TreeSet is the most different one as it does not implement the List interface and is always sorted. Furthermore, since it is a set, it also does not allow for duplicates. LinkedList does implement List and stores things as a series of nodes which reference each other. Both ArrayList and Vector store their items as blocks so that the time coplexity of finding the nth vlaue is O(1).
+-----------------------
+7.2
+
+* See Point3D.java
+-----------------------
+7.3
+
+a) Equal objects must have the same hash codes. If two objects are equal but have different hash codes, when an object is added to a HashSet, even if the object is equal to an existing object, it will be in the wrong bucket and be ckecked against other objects and so will not be removed even though it is a duplicate and should be removed.
+b) demo() will return false as it thinks the hash code is the hash of the point (5,2) but the actual point is in the bucket for the hash for the point (1,2) so when the code check the bucket it thinks it is in, it doesn't find it. Tests that use code like this pass on some runs and fail on others depending on if the new point happens to be in the same bucket as the old point or not.
+-----------------------
+7.4
+
+a contains ("Ada", "Bob", "Eve") while b contians ("Ada", "Bob"). This is because an unmodifiable view is a read only view of names(so names can still be edited and the changed will show in a) while an immutable copy means that theres a seperate object that cannot be changed.
+-----------------------
+7.5
+
+a) You would get a ConcurrentModificationException as the iteraator will notice the change and return an exception.
+b) This would not work for {1,2,4,5} as it will return {1,4,5} since when i is 1, it finds 2 and removes it but still increments the index by 1 so it now checks 5 since all the indexes have shifted due to the removal.
+c)
+static void removeEvensByIndex(List<Integer> xs) {
+    Iterator<Integer> it = xs.iterator();
+    while (it.hasNext()) {
+        if (it.next() % 2 == 0) {it.remove()}
+    }
+}
+-----------------------
+7.6
+
+* See StudentMarks.java
+-----------------------
+7.7
+
+
+-----------------------
+7.9
+
+
+-----------------------
+7.11
+
+
+-----------------------
+7.12
+
+
+-----------------------
+8.1
+
+Primative types can't be used as the parameterized type as T is changed to Object or whatever its bound is at run time and the primatives are not Objects. Since new runs at runtime, T has already been erased and set to Object or the bound and so new T() is impossible
+-----------------------
+8.2
+
+
+-----------------------
+8.3
+
+
+-----------------------
+8.4
+
+
+-----------------------
+8.5
+
+
+-----------------------
+8.6
+
+
+-----------------------
+8.7
+
+
+-----------------------
+8.8
+
