@@ -1,3 +1,6 @@
+import Supervision2.OOPLinkedListElem;
+import Supervision2.OOPLinkedList;
+
 public class OOPSortedLinkedList extends OOPLinkedList{
     public OOPSortedLinkedList (OOPLinkedListElem start){
         super(start);

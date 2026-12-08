@@ -1,3 +1,5 @@
+package Supervision2;
+
 public class Point3D implements Comparable<Point3D> {
     private int x;
     private int y;
