@@ -1,0 +1,169 @@
+9.1
+
+*See RetValTest.java
+-----------------------
+9.2
+
+a) This is risky for callers as they may forget to check for a null value and so may get a NullPointerException and it may be difficult for them to track down the actual cause.
+b)
+public String findEmail(String crsid) {
+    return Optional.ofNullable(emails.get(crsid));
+}
+// Caller 1:
+Optional<String> email = findEmail(crsid);
+if (email.isPresent()) {
+    System.out.println("Mail sent to " + email.get());
+} else {
+    System.out.println("No email for " + crsid);
+}
+//Caller 2:
+Optional<String> message = findEmail(crsid)
+    .map(address -> "Mail sent to " + address)
+    .orElse("No email for " + crsid);
+System.out.println(message);
+c) The Optional type is intended to be used as an indication that the return type may be null. If this were used for parameters, it would mean that null types could be passed in as parameters and so the method would have to include null checks. 
+d) Use Optional if the null is a valid outcome such as not finding any matching items in a search. Use an Exception when you should always have something but due to some error have not found anything for these inputs.
+-----------------------
+9.3
+
+a) The InsufficientFundsException should be checked
+b) This is because if you get this error, information should be returned to the user stating that the amount they have attempted to withdraw is too large and the program should just continue as usual.
+-----------------------
+9.4
+
+a) The method will return 8080. This is an issue as it does not warn the caller that it has changed their input to the default. Therefore, the caller may be assuming that they are using the port they input while in reality they are using a default port.
+b) 
+@Test
+void SilentDefault() {
+    assetEquals(8080,parsePort("9O80"))
+}
+c) 
+static final int DEFAULT_PORT = 8080;
+
+static int parsePort(String setting) {
+    try {
+    return Integer.parseInt(setting.trim());
+    } catch (NullPointerException npe) {
+        return DEFAULT_PORT;
+    } catch (NumberFormatException fe) {
+        if (setting.isBlank()) {return DEFAULT_PORT;}
+        else {throw new IllegalArgumentException();}
+    }
+}
+-----------------------
+9.5
+
+a) *See SquareRoot.java
+b) *See SquareRootTest.java
+-----------------------
+9.6
+
+If n never reaches 0 then this may loop infinitely. All other possible errors that may occur will lead to a return 0 and so you have no indication of what when wrong. Furthermore, this is using the Exception as just another class and not for its intended use. The code is also difficult to read due to the return 0 and this strange use of Exceptions.
+-----------------------
+9.7
+
+You could emulate the behaviour of a destructor by closing the resource in the finally clause and putting all of the code in which you are using the resource within the try clause. This will ensure that even if there is an error in the code, it will still close the resource. The try-with-resources statment improves on this as it means you don't have to manually remember to write out the finally clause and close everything as it is done automatically for you.
+-----------------------
+9.8
+
+The try clause will run without error and then the finally clause will also run. This does not affect the return value unless finally also has a return statment in which case the return statment in finally overrides the one in the try clause.
+-----------------------
+9.9
+
+a) * See TimeTests.java
+b) * See Time.java
+c) Writing the tests helped me to prepare for some of the possible invalid strings which I would need to deal with and so was useful. I did however find that there were more tests needed than those I wrote after writing the code. An advantage of test-driven development is that it forces you to think about the edge cases that you need to deal with to avoid future issues. However, it does cost more time early on where you are making lots of tests instead of adding functionality.
+d) This might not mean that the method is correct as you can have if else statments that are all on one line and one of the clauses may never run in the tests but the line would still count. For example, you could create a method that returns the larger value of the two integers that are passed in. By having a one line if else, and just testing that it will return a if its bigger, you could still get errors when b is bigger as it may continue to return a but this is not tested.
+-----------------------
+10.1
+
+In a state pattern, the state is change internally and the current state decides what the next state is. In strategy, the strategy is changed externally and the program just uses the functions from the strategy instead of changing/updating it.
+-----------------------
+10.2
+
+a) Switching on a rank string would require you to add to the switch cases every time you add a new rank and a simple typo may cause issues. This would also mean that you can't have different pay for people of the same rank without creating an exception case for them. Having each of the ranks be seperate subclasses would make it difficult to promote people between ranks. The State pattern allows each person to have seperate salaries and uses polymorphism so no new case is needed when creating a new rank. Furthermore, each state will inform the next state and it is easy to update someone's rank.
+b) If the ranks are records then this is safe as records are immutable and so they can't accadentally change anything and cause issues. However, if you have a mutable class, the getRank() method would mean that anyone who can call getRank() can also chang the salary using the setSalary() method which may lead to errors.
+c) You could use a decorator pattern as you can have the read only verion of rank as a class as well as a decorator that takes the read only and adds setter functions (?)
+-----------------------
+10.3
+
+a) The strategy interface is ApplePredicate and the two strategies are HeavyApples and GreenApples
+b) 
+List<Apple> heavy = filterApples(inventory, (Apple a) -> (a.weight > 150))
+List<Apple> green = filterApples(inventory, (Apple a) -> (a.colour.equals("green")))
+c) You could use Predicate<Apple> which is the same as ApplePredicate as it has only the method 'boolean test(T t)'. The strategy pattern has not gone away, it is just simpler.
+-----------------------
+10.4
+
+a) *See Oberver Pattern UML.pdf (with RecordChanged method under AccelerometerListener)
+b) Instead of having a list of AccelerometerListener, use the Consumer interface which is a standard interface and has the same method and so you can instead create each of StepCounter ext using lambdas of Consumer. You also need to create methods to add and remove from the Consumer list.
+c) It uses a copy of the actual list in order to prevent any errors caused by the list being edited while it is being iterated over. This means that even if an item in the list is deleted while publish is running, there are no errors as the copy remains unchanged.
+-----------------------
+10.5
+
+One of the difficulties with testing the code is that each of the tests are acting on the same instance of Settings and so will each affect each other and the changes made in one test to the instance may then cause another test to fail. Furthermore, due to this single instance, it is difficult to create a mock Settings object in order to test various cases as you would have to edit the existing instance. Dependency injection solves these issues as the main method will contain the single instance of Settings and each of the classes that need it can be injected with it. Therefore, each of the methods will still act on the same instance but you can also create new instances or even mock versions of Settings for testing.
+-----------------------
+10.6
+
+a) draw() should be an abstract method as you can't create an instance of the abstract class and so there is no risk of the program attempting to call draw on a Shape object as you can't create any.
+b) (assuming the List<Shape> object is called shapes)
+for (Shape s : shapes) {
+    s.draw();
+}
+c) Create a new subclass of shape called Group which contains a List<Shape> with all the shapes it contains. The draw method should be the same as in part b.
+d) I would use a composite strategy as you could have a Framed class which contains a shape but when the draw is called as well as calling the draw for the shape it contains it also draws the frame around the shape.
+-----------------------
+10.7
+
+In order to prevent this, you could seperate items that can go in the decorator and items that can't. To do this, create a new subclass of item which all the non decorators go in. Then, have the decorator take in something of the subclass you created. Since the decorator is not in the new subclass, it will not let you pass a decorator into another decorator.
+-----------------------
+2022 P1 Q3
+
+a)
+Advantages:
+- Multiple methods can access it simultaneously without any risks
+- No issues with hash maps ext as the hash code doesn't change
+- No risk of callers changing some field to an illegal value or otherwise changing it in an unwanted way
+Disadvantage:
+- Each change requires you to make a new object (more grbage to collect)
+
+b) * See AssetLocation.java
+
+c) 
+    i) * See AssetLocation2.java
+    ii) This doesn't tell the caller when they have tried to edit an immutable object which will cause the error to appear later on and be more difficult to find
+    iii) You should have AssetLocation as an abstract. You can then have two subclasses of this where one is mutable and the other is immutable. (?)
+
+-----------------------
+2022 P1 Q4
+
+a) Type checking is when variables are confirmed to match their decalred or infered type. This is very useful as it means that errors occur at compile time instead of at runtime and so crashes are avoided. A good example of where type checking is useful is with arrays as you can do .add(78) and .add("hello") on the same array if you do not include the type parameter which will cause issues later int the code while if you do add the type parameter it will give a compile error.
+
+b) Type erasure is when the type parameter is removed and replaced with its bound at runtime. Java uses this to ensure backwards compatibility
+
+c)
+    i) True as Integer is a subtype of Number so Integrer is a Number.
+    ii) False as Java genrics are invariant.
+    iii) True as Integer extends Number.
+    iv) True as Integer extends Object.
+    v) True (?)
+
+d) (i) can be used anywhere although is unchecked so may cause issues. (ii) can be used if you want to store things of type Object in it which is all classes. (iii) can be used if theres a clear type that it should be infering. An advantage of (ii) is that it is very easy to see what type you are using but you need to write it into the code. The advantage of (iii) is that you don't have to writing it as Java uses the exisitng code to infer what it should be.
+-----------------------
+2025 P1 Q4
+
+a) Open-Closed Principle: "Make your classes open to extension but closed to modification"
+This reduced the risk of regressions as old code which has been tested and proven to work stays the same with no modifications meanign that there are no new bugs. This means that bugs will only occur in new code.
+
+b) 
+Encapsulation - Means you can extend or vary behaviour by making use of the class while the implementation remains hidden (?)
+Inheritance - Allows you to keep the old code but add to it by creating a subclass with new methods or fields
+Polymorphism - Means that old code can still work even if theres a new type being passed in as long as it implements the same interface
+Abstraction - You can use old code as it will be just the methods and fields you need and you don't have to worry about how it works since it has been tested
+
+c) 
+    i) Compiles as intValue() is a valid method on Number.
+    ii) Does not compile as it uses extends instead of super (not safe to write).
+    iii) Compiles as super is used.
+    iv) Does not compile as it is not of type Integer.
+    v) Does not compile as super is used insteadof extends (not safe to read).
