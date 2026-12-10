@@ -13,6 +13,8 @@ public class AssetLocation {
         this.longitude = longitude;
     }
 
+
+    // James: The key thing missing is validation of the latitude and longitude inputs to be in the correct range
     public String getDescription(){return this.description;}
     public int getID(){return this.ID;}
     public double getLatitude(){return this.latitude;}

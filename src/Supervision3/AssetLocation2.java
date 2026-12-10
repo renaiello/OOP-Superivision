@@ -15,10 +15,15 @@ public class AssetLocation2 {
         this.mutable = mutable;
     }
 
+    // You also need an isMutable() method so that client code can find out if the object is
+
     public String getDescription(){return this.description;}
     public int getID(){return this.ID;}
     public double getLatitude(){return this.latitude;}
     public double getLongitude(){return this.longitude;}
+
+    // James: Better practice is to throw an error for any attempt to amend an immutable object. Failing silently
+    // when the caller believes something has happened is a good way to create very difficult to track bugs
 
     public void setDescription(String newDesc){if (this.mutable) {this.description = newDesc;}}
     public void setID(int newID){if (this.mutable) {this.ID = newID;}}

@@ -5,6 +5,7 @@ public class RetValTest {
 
     public static String extractCamEmail(String sentence) throws IllegalArgumentException, CamEmailNotFoundException {
         if (sentence == null || sentence.length() == 0)
+            // James: Always worth including a useful error message in any Exception; otherwise you make debugging unnecessarily hard
             throw new IllegalArgumentException();
         String tokens[] = sentence.split(" "); // split into tokens
         for (int i = 0; i < tokens.length; i++) {
